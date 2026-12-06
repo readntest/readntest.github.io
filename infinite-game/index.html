@@ -83,7 +83,8 @@ a{color:var(--acc)}
     })(window, document, "clarity", "script", "ze0av5d5z8");
 </script>
 <!-- End Microsoft Clarity -->
-<link rel="stylesheet" href="../game-theme.css?v=workspace2">
+<link rel="stylesheet" href="../game-theme.css?v=choices3">
+<link rel="stylesheet" href="/desktop-layout.css">
 </head>
 <body>
 <!-- Google Tag Manager (noscript) -->
@@ -121,7 +122,7 @@ a{color:var(--acc)}
       <div class="log" id="log"></div>
     </div>
     <div id="dec" class="card dec hide"></div>
-    <div class="row" id="ctl">
+    <div class="row" id="ctl"><strong class="choice-prompt">어디까지 진행할까요?</strong><p class="choice-receipt" role="status" id="choiceReceipt"></p>
       <button class="grow" id="b1">하루 ▶</button><button class="grow" id="b5">5일 ▶</button><button class="pri grow" id="bn">다음 결정까지 ▶▶</button>
     </div>
   </div>
@@ -177,6 +178,7 @@ let sc=null,S=null,d=0,marks=[],logs=[],decisions=[],pending=null,used=[];
 function renderStat(){$('#statCard').innerHTML=stt.n?`<b>내 기록</b><div class="sub" style="margin-top:4px">${stt.n}판 · 규칙을 벗어난 선택 평균 ${(stt.dev/stt.n).toFixed(1)}회 · 규칙대로보다 나았던 판 ${stt.better}회 · 평균 차이 ${fmt(stt.sumDiff/stt.n)}p</div>`:'<div class="sub">아직 기록이 없습니다.</div>'}
 renderStat();
 $('#startBtn').onclick=()=>{
+  $('#choiceReceipt').textContent='';
   let p=DATA.s.filter(s=>!used.includes(s));if(!p.length){used=[];p=DATA.s}
   sc=p[Math.floor(Math.random()*p.length)];used.push(sc);
   S=newState();d=0;marks=[];logs=[];decisions=[];pending=null;
@@ -214,7 +216,7 @@ function showDecision(){
   const px=PX(d),avg=S.cb/S.sh,pl=(px/avg-1)*100,t=pending;
   const canAdd=S.cash>=S.unit*.5;
   $('#ctl').classList.add('hide');$('#dec').classList.remove('hide');
-  $('#dec').innerHTML=`<b class="warn">⚠️ 결정의 순간</b>
+  $('#dec').innerHTML=`<b class="warn">지금 어떤 행동을 할까요?</b>
     <div style="margin-top:4px">${t.type=='cut'?'분할 40회를 모두 써서 보유 수량의 1/4을 정리했습니다(쿼터손절).':`평가손실이 <b class="bad">${t.thr}%</b>에 닿았습니다 (현재 ${fmt(pl)}).`}</div>
     <div class="sub">T ${S.T.toFixed(1)} · 평단 ${avg.toFixed(1)} · 현재가 ${px.toFixed(1)} · 현금 ${usd(S.cash)} · 내 자산 ${usd(equity(S,px))}</div>
     <button class="pri" data-a="keep">✅ 규칙대로 계속<span>규칙이 정한 매수·매도만 합니다. 이 판단은 "이탈"로 세지 않습니다.</span></button>
@@ -229,6 +231,7 @@ function decide(a){
   else if(a=='add'){const x=buy(S,S.unit,px);marks.push([d,px,'b']);logs.unshift(`${d}일째: 직접 1회분 추가 매수(${usd(x)})`)}
   else if(a=='pause'){S.pause=5;logs.unshift(`${d}일째: 5거래일 매수 중단`)}
   logs.length=Math.min(logs.length,4);
+  $('#choiceReceipt').textContent='직전 결정 · '+d+'일째 · '+({keep:'규칙대로 계속',cut:'전량 손절',add:'추가 매수',pause:'5거래일 매수 중단'})[a];
   pending=null;$('#dec').classList.add('hide');$('#ctl').classList.remove('hide');refresh();
   if(d>=N)finish();
 }

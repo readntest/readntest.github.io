@@ -139,3 +139,26 @@
     #expBtns button { flex: 1 1 42px; min-width: 40px; }
     #ctl.row button { padding-inline: 6px; }
 }
+
+/* Treat choices as one group, and distinguish a selection from a submit action. */
+.seg button, #expBtns button, #tBtns button, #ans1 button, #enter, #skip, #dec button {
+    min-height: 44px;
+    border: 2px solid var(--sub);
+    font-weight: 650;
+}
+.seg button.on, #expBtns button.on, .opt.sel {
+    color: var(--tx);
+    background: var(--card);
+    border: 2px solid var(--acc);
+    box-shadow: inset 0 -4px var(--acc);
+}
+.seg button.on::before, #expBtns button.on::before { content: "✓ "; font-weight: 900; }
+.opt { display: block; width: 100%; }
+.opt.sel::after { content: "✓ 선택"; position: absolute; right: 8px; top: 8px; background: var(--acc); color: white; padding: 2px 8px; border-radius: 6px; }
+#ans1, #ctl.row { flex-wrap: wrap; }
+.choice-prompt { flex: 0 0 100%; font-size: 17px; }
+#ctl > .sub:first-child, #q2 > .sub:first-child { color: var(--tx); font-size: 16px; font-weight: 700; }
+#ans1, #ans3, #ans5 { border: 1px solid var(--line); border-top: 3px solid var(--acc); border-radius: 5px 5px 14px 14px; background: var(--card); padding: 14px; }
+.choice-receipt { flex: 0 0 100%; color: var(--tx); background: var(--bg); border-inline-start: 4px solid var(--acc); padding: 8px 12px; margin: 8px 0; font-weight: 700; }
+.choice-receipt:empty { display: none; }
+#ctl .choice-receipt { margin: 0; }

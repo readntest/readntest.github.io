@@ -80,7 +80,8 @@ a{color:var(--acc)}
     })(window, document, "clarity", "script", "ze0av5d5z8");
 </script>
 <!-- End Microsoft Clarity -->
-<link rel="stylesheet" href="../game-theme.css?v=workspace2">
+<link rel="stylesheet" href="../game-theme.css?v=choices3">
+<link rel="stylesheet" href="/desktop-layout.css">
 </head>
 <body>
 <!-- Google Tag Manager (noscript) -->
@@ -104,7 +105,7 @@ a{color:var(--acc)}
       </div></details>
       <b style="display:block;margin-top:12px">시장</b>
       <div class="seg" id="mkSeg">
-        <button data-k="ALL" class="on">전체</button><button data-k="US">미국</button><button data-k="KR">코스피</button><button data-k="JP">닛케이</button>
+        <button aria-pressed="true" data-k="ALL" class="on">전체</button><button aria-pressed="false" data-k="US">미국</button><button aria-pressed="false" data-k="KR">코스피</button><button aria-pressed="false" data-k="JP">닛케이</button>
       </div>
       <button class="pri" id="startBtn" style="width:100%;margin-top:10px">⚡ 시작</button>
     </div>
@@ -119,7 +120,7 @@ a{color:var(--acc)}
       <div class="chips" id="chips"></div>
     </div>
     <div id="ctl">
-      <div class="sub" style="margin:0 2px 6px">다음 2주의 주식 비중을 고르세요.</div>
+      <div class="sub" style="margin:0 2px 6px">다음 2주 동안 주식을 얼마나 보유할까요?</div>
       <div class="row" id="expBtns"></div>
       <div class="row" style="margin-top:8px"><button class="pri grow" id="goBtn">다음 2주 ▶</button><button id="restBtn">끝까지 유지</button></div>
     </div>
@@ -150,7 +151,7 @@ const MKG={US:['S&P500','나스닥 종합'],KR:['코스피'],JP:['닛케이225']
 let st=store.get('bear_stats',{n:0,sum:0,best:null,wins:0});
 let mk='ALL',sc=null,i=0,eq=100,eqH=[100],expH=[],exp=1,sel=1,used=[];
 
-document.querySelectorAll('#mkSeg button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#mkSeg button').forEach(x=>x.classList.remove('on'));b.classList.add('on');mk=b.dataset.k});
+document.querySelectorAll('#mkSeg button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#mkSeg button').forEach(x=>x.classList.remove('on'));b.classList.add('on');mk=b.dataset.k;document.querySelectorAll('#mkSeg button').forEach(x=>x.setAttribute('aria-pressed',x===b))});
 function ma(a,n){const o=new Array(a.length).fill(null);let s=0;for(let k=0;k<a.length;k++){s+=a[k];if(k>=n)s-=a[k-n];if(k>=n-1)o[k]=s/n}return o}
 const fmt=(r,d=1)=>(r>0?'+':'')+r.toFixed(d)+'%';
 function renderStat(){$('#statCard').innerHTML=st.n?`<b>내 기록</b><div class="sub" style="margin-top:4px">${st.n}판 · 평균 점수 ${(st.sum/st.n).toFixed(1)} · 최고 ${st.best} · 존버보다 효율 좋았던 판 ${st.wins}회</div>`:'<div class="sub">아직 기록이 없습니다.</div>'}
@@ -167,8 +168,8 @@ $('#startBtn').onclick=()=>{
   $('#menu').classList.add('hide');$('#end').classList.add('hide');$('#game').classList.remove('hide');$('#ctl').classList.remove('hide');
   buildBtns();refresh();
 };
-function buildBtns(){$('#expBtns').innerHTML=EXPS.map((e,k)=>`<button class="grow ${e===sel?'on':''}" data-e="${e}">${e*100}%</button>`).join('');
-  document.querySelectorAll('#expBtns button').forEach(b=>b.onclick=()=>{sel=+b.dataset.e;buildBtns()})}
+function buildBtns(){$('#expBtns').innerHTML=EXPS.map((e,k)=>`<button aria-pressed="${e===sel}" class="grow ${e===sel?'on':''}" data-e="${e}">${e*100}%</button>`).join('');
+  document.querySelectorAll('#expBtns button').forEach(b=>b.onclick=()=>{sel=+b.dataset.e;buildBtns();$('#expBtns button.on').focus({preventScroll:true})})}
 const px=k=>sc.c[W+k];
 function refresh(){
   $('#prog').textContent=`${Math.min(i/TURN+1,LEN/TURN)|0}/${LEN/TURN} 라운드 (${i}일째)`;

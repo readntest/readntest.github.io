@@ -1,0 +1,34 @@
+/* Use the home page margins for every desktop destination. */
+@media (min-width: 900px) {
+    body > .wrap {
+        width: min(1304px, 92%);
+        max-width: none;
+        margin-inline: auto;
+        padding-inline: 0;
+    }
+    #game:not(.hide):has(> #ctl), #play:not(.hide):has(#enter) {
+        display: grid;
+        grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
+        align-items: start;
+        gap: 14px 24px;
+    }
+    #game:has(> #ctl) > .row.sp { grid-column: 1 / -1; }
+    #game:has(> #ctl) > .card:has(canvas) { grid-column: 1; grid-row: 2; margin: 0; }
+    #game:has(> #ctl) > :is(#dec, #ctl) { grid-column: 2; grid-row: 2; margin: 0; }
+    #play:has(#enter) > .card { margin: 0; }
+    #q1:not(.hide) {
+        display: grid;
+        grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
+        align-items: start;
+        gap: 24px;
+    }
+    #q1 > .card { margin: 0; }
+    #q1 > :is(#ans1,#ans3,#ans5) { grid-column: 2; grid-row: 1; }
+    #menu .rules, #menu .objective { max-width: 76ch; }
+    #opts {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+    #opts .opt { min-width: 0; margin: 0; }
+}

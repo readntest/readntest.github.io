@@ -83,7 +83,8 @@ a{color:var(--acc)}
     })(window, document, "clarity", "script", "ze0av5d5z8");
 </script>
 <!-- End Microsoft Clarity -->
-<link rel="stylesheet" href="../game-theme.css?v=workspace2">
+<link rel="stylesheet" href="../game-theme.css?v=choices3">
+<link rel="stylesheet" href="/desktop-layout.css">
 </head>
 <body>
 <!-- Google Tag Manager (noscript) -->
@@ -139,7 +140,7 @@ a{color:var(--acc)}
     </div>
     <div class="card">
       <div id="next" class="big">다음 거래</div>
-      <div class="sub" id="nextSub"></div>
+      <div class="sub" id="nextSub"></div><p class="choice-receipt" role="status" id="choiceReceipt"></p>
       <div class="row" style="margin-top:10px"><button class="pri grow" id="enter">진입</button><button class="grow" id="skip">건너뛰기</button></div>
       <div class="row" style="margin-top:8px"><button class="grow" id="auto5">규칙대로 5회</button><button class="grow" id="autoAll">끝까지 진행</button><button id="quit">포기</button></div>
       <div class="coach" id="coach"></div>
@@ -220,7 +221,7 @@ function seg(el, items, cur, fn) {
   el.innerHTML = "";
   items.forEach((t, i) => {
     const b = document.createElement("button");
-    b.textContent = t; if (i === cur) b.className = "on";
+    b.textContent = t; b.setAttribute("aria-pressed", i === cur); if (i === cur) b.className = "on";
     b.onclick = () => fn(i);
     el.appendChild(b);
   });
@@ -289,7 +290,8 @@ function render(msg) {
   $("cStreak").className = g.streak >= 4 ? "bad" : "";
   $("cMax").textContent = g.maxStreak + "연패";
   $("nextSub").textContent = `이익 +${(g.f * g.P.R * 100).toFixed(2)}% / 손절 -${(g.f * 100).toFixed(2)}% (계좌 대비)`;
-  $("next").textContent = (g.i + 1) + "번째 거래";
+  $("next").textContent = (g.i + 1) + "번째 거래에 진입할까요?";
+  $("choiceReceipt").textContent = g.i ? "직전 선택 · " + g.i + "회차 · " + (g.took[g.i-1] ? "진입" : "건너뛰기") : "";
   $("coach").textContent = msg || "";
   let d = "";
   for (let k = 0; k < g.i; k++) d += `<i class="${g.out[k] ? "w" : "l"}${g.took[k] ? "" : " s"}"></i>`;
