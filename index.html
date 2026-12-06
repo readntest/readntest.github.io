@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>읽고 검증하는 도구</title>
 <meta name="description" content="블로그 '읽고 검증하는 노트'의 글에 쓴 계산을 직접 해볼 수 있는 무료 계산기 모음. 복리, 월 적립, 72의 법칙, 배당 재투자, N년 전 투자 평가액, 레버리지 ETF, 무한매수법, 손실 회복, 파산 확률. 돌파 매매·하락장 생존·무한매수법 모의 운용·연속 손실 체험 게임 4종.">
-<link rel="stylesheet" href="home.css?v=seojin1">
+<link rel="stylesheet" href="home.css?v=study-index">
 <link rel="icon" href="/favicon.ico?v=seojin-a" type="image/x-icon">
 <link rel="canonical" href="https://readntest.github.io/">
 <meta property="og:type" content="website">
@@ -66,6 +66,7 @@
 </header>
 
 <main data-clarity-mask="True">
+<div class="cover">
 <div class="hero">
  <h1>
   그럴까?
@@ -74,7 +75,7 @@
   </span>
  </h1>
  <p>
-  다섯 친구의 투자 질문, 계산기와 게임으로 답을 찾아보세요.
+  투자 질문 하나를 골라<br> 계산하거나 연습해 보세요.
  </p>
 </div>
 
@@ -92,8 +93,8 @@
    </small>
    <b>
     돌파 매매 시뮬레이터
-    <i>
-     ↗
+    <i aria-hidden="true">
+     →
     </i>
    </b>
   </div>
@@ -111,8 +112,8 @@
    </small>
    <b>
     72의 법칙 계산기
-    <i>
-     ↗
+    <i aria-hidden="true">
+     →
     </i>
    </b>
   </div>
@@ -130,8 +131,8 @@
    </small>
    <b>
     과거 투자 평가액 계산기
-    <i>
-     ↗
+    <i aria-hidden="true">
+     →
     </i>
    </b>
   </div>
@@ -149,8 +150,8 @@
    </small>
    <b>
     하락장 생존 게임
-    <i>
-     ↗
+    <i aria-hidden="true">
+     →
     </i>
    </b>
   </div>
@@ -168,27 +169,38 @@
    </small>
    <b>
     월 적립 금액 계산기
-    <i>
-     ↗
+    <i aria-hidden="true">
+     →
     </i>
    </b>
   </div>
  </a>
 </div>
 
+</div>
+
   <h2 id="calc">계산기 <sup>11</sup></h2>
   <section aria-labelledby="calc">
-    <a href="compound.html"><i class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M3 21h18"/><path d="M4 17c4 0 6-2 8-6s5-6 9-6"/><path d="M16 5h5v5"/></svg></i><div class="txt"><b>복리 계산기</b><span>일시금과 월 적립을 함께 넣어 복리로 얼마가 되는지, 목표 금액까지 몇 년 걸리는지.</span></div></a>
-    <a href="dca.html"><i class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 10h18"/><path d="M12 13v5M9.5 15.5h5"/></svg></i><div class="txt"><b>월 적립 금액 계산기</b><span>매달 얼마를 모으면 N년 뒤 얼마인지, 목표 금액엔 월 얼마가 필요한지. 물가·세금 옵션.</span></div></a>
-    <a href="nyears.html"><i class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/><path d="M12 7v5l3 2"/></svg></i><div class="txt"><b>N년 전 1억 오늘 평가액 계산기</b><span>코스피·S&amp;P500에 원하는 날짜에 넣었다면 오늘 얼마인지, 그 사이 최대 낙폭은 얼마였는지.</span></div></a>
-    <a href="dividend.html"><i class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M14.6 9.4c-.5-1-1.5-1.5-2.6-1.5-1.5 0-2.6.8-2.6 2s1.1 1.7 2.6 2 2.6.8 2.6 2-1.1 2-2.6 2c-1.1 0-2.1-.5-2.6-1.5"/><path d="M12 6v2M12 16v2"/></svg></i><div class="txt"><b>배당 재투자 계산기</b><span>분기 배당을 다시 사는 경우와 쓰는 경우 비교, 세후 배당과 월평균 배당.</span></div></a>
-    <a href="rule72.html"><i class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><circle cx="12" cy="12" r="9"/><text x="12" y="16" text-anchor="middle" font-size="10.5" font-weight="800" fill="currentColor" stroke="none">72</text></svg></i><div class="txt"><b>72의 법칙 계산기</b><span>자산이 두 배가 되는 기간과 필요한 수익률. 72로 나눈 값과 정확한 값 비교.</span></div></a>
-    <a href="leverage.html"><i class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></i><div class="txt"><b>레버리지 ETF 적립 시뮬레이터</b><span>1배·2배·3배 적립 결과와 변동성 잠식 효과를 한눈에.</span></div></a>
-    <a href="infinite.html"><i class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M12 12c-2-2.5-3.5-4-5.5-4a4 4 0 0 0 0 8c2 0 3.5-1.5 5.5-4zm0 0c2 2.5 3.5 4 5.5 4a4 4 0 0 0 0-8c-2 0-3.5 1.5-5.5 4z"/></svg></i><div class="txt"><b>무한매수법 v2.2 회차 계산기</b><span>평단과 보유 수량으로 T·별가격·오늘의 매수/매도 조건 계산. 블로그 백테스트와 같은 규칙.</span></div></a>
-    <a href="loss.html"><i class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M3 5l7 8 4-4 7 9"/><path d="M3 21h18"/><path d="M12 3v4M10 5h4" /></svg></i><div class="txt"><b>손실 회복 계산기</b><span>-30%, -50% 손실을 본전으로 돌리려면 몇 % 올라야 하는지, 연 수익률로 몇 년 걸리는지.</span></div></a>
-    <a href="ruin.html"><i class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M12 3 2.5 20h19z"/><path d="M12 10v4.5M12 17.5v.5"/></svg></i><div class="txt"><b>파산 확률 시뮬레이터</b><span>승률·손익비·1회 손실 폭으로 거래를 수천 번 반복해 파산 확률과 최대 낙폭을 몬테카를로로 계산.</span></div></a>
-    <a href="sizing.html"><i class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 14h4M7 10h10M15 14h2"/></svg></i><div class="txt"><b>포지션 사이징 계산기</b><span>계좌·허용 손실 %·진입가·손절가로 몇 주를 살지, 계좌의 몇 %를 투입하는지. 비용과 손익비 포함.</span></div></a>
-    <a href="withdraw.html"><i class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M12 3v14"/><path d="M7 12l5 5 5-5"/><path d="M4 21h16"/></svg></i><div class="txt"><b>인출 성공률 계산기 (4% 룰)</b><span>은퇴 후 매년 몇 %를 꺼내면 N년 버티는지, 1950년 이후 모든 시작 시점의 S&amp;P500 실제 수익률로 계산.</span></div></a>
+    <div class="tool-group">
+      <h3>모으기·불리기</h3>
+      <a href="compound.html"><i class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M3 21h18"/><path d="M4 17c4 0 6-2 8-6s5-6 9-6"/><path d="M16 5h5v5"/></svg></i><div class="txt"><b>복리 계산기</b><span>일시금과 월 적립을 함께 넣어 복리로 얼마가 되는지, 목표 금액까지 몇 년 걸리는지.</span></div></a>
+      <a href="dca.html"><i class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 10h18"/><path d="M12 13v5M9.5 15.5h5"/></svg></i><div class="txt"><b>월 적립 금액 계산기</b><span>매달 얼마를 모으면 N년 뒤 얼마인지, 목표 금액엔 월 얼마가 필요한지. 물가·세금 옵션.</span></div></a>
+      <a href="dividend.html"><i class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M14.6 9.4c-.5-1-1.5-1.5-2.6-1.5-1.5 0-2.6.8-2.6 2s1.1 1.7 2.6 2 2.6.8 2.6 2-1.1 2-2.6 2c-1.1 0-2.1-.5-2.6-1.5"/><path d="M12 6v2M12 16v2"/></svg></i><div class="txt"><b>배당 재투자 계산기</b><span>분기 배당을 다시 사는 경우와 쓰는 경우 비교, 세후 배당과 월평균 배당.</span></div></a>
+      <a href="rule72.html"><i class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><circle cx="12" cy="12" r="9"/><text x="12" y="16" text-anchor="middle" font-size="10.5" font-weight="800" fill="currentColor" stroke="none">72</text></svg></i><div class="txt"><b>72의 법칙 계산기</b><span>자산이 두 배가 되는 기간과 필요한 수익률. 72로 나눈 값과 정확한 값 비교.</span></div></a>
+    </div>
+    <div class="tool-group">
+      <h3>시장·전략 비교</h3>
+      <a href="nyears.html"><i class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/><path d="M12 7v5l3 2"/></svg></i><div class="txt"><b>N년 전 1억 오늘 평가액 계산기</b><span>코스피·S&amp;P500에 원하는 날짜에 넣었다면 오늘 얼마인지, 그 사이 최대 낙폭은 얼마였는지.</span></div></a>
+      <a href="leverage.html"><i class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></i><div class="txt"><b>레버리지 ETF 적립 시뮬레이터</b><span>1배·2배·3배 적립 결과와 변동성 잠식 효과를 한눈에.</span></div></a>
+      <a href="infinite.html"><i class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M12 12c-2-2.5-3.5-4-5.5-4a4 4 0 0 0 0 8c2 0 3.5-1.5 5.5-4zm0 0c2 2.5 3.5 4 5.5 4a4 4 0 0 0 0-8c-2 0-3.5 1.5-5.5 4z"/></svg></i><div class="txt"><b>무한매수법 v2.2 회차 계산기</b><span>평단과 보유 수량으로 T·별가격·오늘의 매수/매도 조건 계산. 블로그 백테스트와 같은 규칙.</span></div></a>
+    </div>
+    <div class="tool-group">
+      <h3>손실·인출 관리</h3>
+      <a href="loss.html"><i class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M3 5l7 8 4-4 7 9"/><path d="M3 21h18"/><path d="M12 3v4M10 5h4" /></svg></i><div class="txt"><b>손실 회복 계산기</b><span>-30%, -50% 손실을 본전으로 돌리려면 몇 % 올라야 하는지, 연 수익률로 몇 년 걸리는지.</span></div></a>
+      <a href="ruin.html"><i class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M12 3 2.5 20h19z"/><path d="M12 10v4.5M12 17.5v.5"/></svg></i><div class="txt"><b>파산 확률 시뮬레이터</b><span>승률·손익비·1회 손실 폭으로 거래를 수천 번 반복해 파산 확률과 최대 낙폭을 몬테카를로로 계산.</span></div></a>
+      <a href="sizing.html"><i class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 14h4M7 10h10M15 14h2"/></svg></i><div class="txt"><b>포지션 사이징 계산기</b><span>계좌·허용 손실 %·진입가·손절가로 몇 주를 살지, 계좌의 몇 %를 투입하는지. 비용과 손익비 포함.</span></div></a>
+      <a href="withdraw.html"><i class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M12 3v14"/><path d="M7 12l5 5 5-5"/><path d="M4 21h16"/></svg></i><div class="txt"><b>인출 성공률 계산기 (4% 룰)</b><span>은퇴 후 매년 몇 %를 꺼내면 N년 버티는지, 1950년 이후 모든 시작 시점의 S&amp;P500 실제 수익률로 계산.</span></div></a>
+    </div>
   </section>
   <h2 id="game">게임 <sup>4</sup></h2>
   <section aria-labelledby="game">
