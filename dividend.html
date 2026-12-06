@@ -1,11 +1,12 @@
 <!doctype html>
-<html lang="ko">
+<html lang="ko" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>배당 재투자 계산기 - 읽고 검증하는 도구</title>
 <meta name="description" content="배당주나 배당 ETF에 매달 적립하면서 배당을 재투자했을 때와 쓰고 말았을 때의 차이, 세후 배당금, 마지막 해 월평균 배당을 계산합니다.">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="calculator.css">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="canonical" href="https://readntest.github.io/dividend.html">
 <meta property="og:type" content="website">
@@ -95,11 +96,15 @@
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-NTQGBKSG" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <!-- End Google Tag Manager (noscript) -->
 <div class="wrap" data-clarity-mask="True">
-  <header class="site"><a href="./">← 도구 목록</a><a href="https://readtest.tistory.com/">읽고 검증하는 노트</a></header>
-  <h1>배당 재투자 계산기</h1>
-  <p class="lead">배당 ETF·배당주에 매달 적립하고 분기마다 받는 배당을 다시 사는 경우와, 배당을 받아 쓰는 경우를 같은 조건으로 비교합니다. 세후 배당금과 마지막 해 월평균 배당도 보여줍니다.</p>
+  <header class="site"><a class="brand" href="./"><img src="./favicon.svg" alt="">읽고 검증하는 도구</a><a href="./#calc">계산기 목록 ↗</a></header>
+  <div class="hero" style="--wash:#fae9e7;--arch:#f5ccd0">
+    <div><small>다온의 배당 노트</small><h1>배당 재투자 계산기</h1><p>배당금을 다시 투자하면 얼마나 달라질까?</p></div>
+    <div class="portrait"><img src="assets/characters/daon.webp" alt=""></div>
+  </div>
 
-  <div class="card">
+  <div class="work">
+  <div class="card"><h2>투자 조건</h2>
+
     <div class="grid">
       <div><label for="init">처음 넣는 돈</label><input id="init" type="text" inputmode="numeric" value="10,000,000"><div class="unit">원</div></div>
       <div><label for="pay">월 적립액</label><input id="pay" type="text" inputmode="numeric" value="500,000"><div class="unit">원, 매월 초 매수</div></div>
@@ -111,7 +116,9 @@
     </div>
   </div>
 
-  <div class="card" id="out"></div>
+  <div class="card summary"><h2>계산 결과</h2><div id="out"></div></div>
+  </div>
+  <p class="lead">배당 ETF·배당주에 매달 적립하고 분기마다 받는 배당을 다시 사는 경우와, 배당을 받아 쓰는 경우를 같은 조건으로 비교합니다. 세후 배당금과 마지막 해 월평균 배당도 보여줍니다.</p>
 
   <h2>연도별 변화 (배당 재투자)</h2>
   <div class="card scroll"><table id="tbl"></table></div>

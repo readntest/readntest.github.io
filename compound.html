@@ -1,11 +1,12 @@
 <!doctype html>
-<html lang="ko">
+<html lang="ko" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>복리 계산기 - 읽고 검증하는 도구</title>
 <meta name="description" content="일시금과 월 적립을 함께 넣어 복리로 불어나는 금액을 계산합니다. 목표 금액까지 걸리는 기간, 단리와의 차이, 연도별 표를 보여줍니다.">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="calculator.css">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="canonical" href="https://readntest.github.io/compound.html">
 <meta property="og:type" content="website">
@@ -95,16 +96,20 @@
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-NTQGBKSG" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <!-- End Google Tag Manager (noscript) -->
 <div class="wrap" data-clarity-mask="True">
-  <header class="site"><a href="./">← 도구 목록</a><a href="https://readtest.tistory.com/">읽고 검증하는 노트</a></header>
-  <h1>복리 계산기</h1>
-  <p class="lead">처음 넣은 돈(일시금)과 매달 넣는 돈을 함께 넣으면 복리로 얼마가 되는지 계산합니다. 목표 금액에 도달하는 데 걸리는 기간도 구할 수 있습니다.</p>
+  <header class="site"><a class="brand" href="./"><img src="./favicon.svg" alt="">읽고 검증하는 도구</a><a href="./#calc">계산기 목록 ↗</a></header>
+  <div class="hero" style="--wash:#fae9e7;--arch:#f5ccd0">
+    <div><small>다온의 적립 노트</small><h1>복리 계산기</h1><p>매달 같은 돈을 모으면, 이자는 얼마나 쌓일까?</p></div>
+    <div class="portrait"><img src="assets/characters/daon.webp" alt=""></div>
+  </div>
 
+  <div class="work">
+  <div class="card"><h2>투자 조건</h2>
   <div class="tabs" role="group" aria-label="계산 방식">
     <button type="button" id="m1" aria-pressed="true">기간 → 최종 금액</button>
     <button type="button" id="m2" aria-pressed="false">목표 금액 → 걸리는 기간</button>
   </div>
 
-  <div class="card">
+
     <div class="grid">
       <div><label for="init">처음 넣는 돈</label><input id="init" type="text" inputmode="numeric" value="10,000,000"><div class="unit">원, 일시금</div></div>
       <div><label for="pay">월 적립액</label><input id="pay" type="text" inputmode="numeric" value="300,000"><div class="unit">원, 매월 말 납입 (없으면 0)</div></div>
@@ -115,7 +120,8 @@
     </div>
   </div>
 
-  <div class="card" id="out"></div>
+  <div class="card summary"><h2>계산 결과</h2><div id="out"></div></div>
+  </div>
 
   <h2>연도별 변화</h2>
   <div class="card scroll"><table id="tbl"></table></div>

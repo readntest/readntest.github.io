@@ -1,11 +1,12 @@
 <!doctype html>
-<html lang="ko">
+<html lang="ko" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>N년 전 1억 오늘 평가액 계산기 - 읽고 검증하는 도구</title>
 <meta name="description" content="코스피와 S&P500에 N년 전(또는 원하는 날짜)에 투자금을 넣었다면 오늘 얼마가 됐는지, 그 사이 최저 평가액과 최대 낙폭은 얼마였는지 계산합니다. 가격지수 기준.">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="calculator.css">
 <style>
   .chart { width: 100%; height: auto; display: block; }
   .chart .ln { fill: none; stroke: var(--accent); stroke-width: 2; vector-effect: non-scaling-stroke; }
@@ -103,16 +104,20 @@
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-NTQGBKSG" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <!-- End Google Tag Manager (noscript) -->
 <div class="wrap" data-clarity-mask="True">
-  <header class="site"><a href="./">← 도구 목록</a><a href="https://readtest.tistory.com/">읽고 검증하는 노트</a></header>
-  <h1>N년 전 1억 오늘 평가액 계산기</h1>
-  <p class="lead">코스피나 S&amp;P500에 원하는 날짜에 한 번 넣고 그대로 뒀다면 오늘 얼마가 됐을까요? 그 사이 가장 낮았던 때와 가장 크게 빠졌던 폭도 같이 봅니다.</p>
+  <header class="site"><a class="brand" href="./"><img src="./favicon.svg" alt="">읽고 검증하는 도구</a><a href="./#calc">계산기 목록 ↗</a></header>
+  <div class="hero" style="--wash:#eaf3ee;--arch:#bcdad5">
+    <div><small>서진의 비교 노트</small><h1>N년 전 1억 오늘 평가액 계산기</h1><p>그날 1억을 넣었다면, 중간에 얼마나 흔들렸을까?</p></div>
+    <div class="portrait"><img src="assets/characters/seojin.webp" alt=""></div>
+  </div>
 
+  <div class="work">
+  <div class="card"><h2>투자 조건</h2>
   <div class="tabs" role="group" aria-label="지수">
     <button type="button" id="ixKOSPI" aria-pressed="true">코스피</button>
     <button type="button" id="ixSP500" aria-pressed="false">S&amp;P500</button>
   </div>
 
-  <div class="card">
+
     <div class="grid">
       <div><label for="amt">투자금</label><input id="amt" type="text" inputmode="numeric" value="100,000,000"><div class="unit">원</div></div>
       <div><label for="start">투자 시작일</label><input id="start" type="date"><div class="unit" id="rangeNote"></div></div>
@@ -120,7 +125,9 @@
     <div class="quick" id="quick"></div>
   </div>
 
-  <div class="card" id="out"></div>
+  <div class="card summary"><h2>계산 결과</h2><div id="out"></div></div>
+  </div>
+  <p class="lead">코스피나 S&amp;P500에 원하는 날짜에 한 번 넣고 그대로 뒀다면 오늘 얼마가 됐을까요? 그 사이 가장 낮았던 때와 가장 크게 빠졌던 폭도 같이 봅니다.</p>
 
   <h2>평가액 추이</h2>
   <div class="card"><svg id="chart" class="chart" viewBox="0 0 640 260" role="img" aria-label="시작일 이후 평가액 변화 그래프"></svg><div class="note" id="chartNote"></div></div>
