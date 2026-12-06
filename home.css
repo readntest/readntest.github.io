@@ -31,11 +31,13 @@ header {
 }
 
 header strong {
+    display: inline-flex;
+    align-items: center;
     font-size: 19px;
     letter-spacing: -1px
 }
 
-header strong img { width: 30px; height: 30px; vertical-align: middle; margin-right: 9px; }
+header strong img { width: 24px; height: 24px; vertical-align: middle; margin-right: 9px; }
 
 nav {
     margin-left: auto;
