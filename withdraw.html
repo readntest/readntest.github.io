@@ -6,7 +6,7 @@
 <title>인출 성공률 계산기 - 읽고 검증하는 도구</title>
 <meta name="description" content="은퇴 후 매년 자산의 몇 %씩 꺼내 쓰면 N년 동안 돈이 버티는지, 과거 S&P500 실제 수익률 순서를 모든 시작 시점에 적용해 성공률을 계산합니다. 4% 룰을 직접 확인하세요.">
 <link rel="stylesheet" href="style.css">
-<link rel="stylesheet" href="calculator.css?v=workspace2">
+<link rel="stylesheet" href="calculator.css?v=input3">
 <link rel="icon" href="/favicon.ico?v=seojin-a" type="image/x-icon">
 <link rel="canonical" href="https://readntest.github.io/withdraw.html">
 <meta property="og:type" content="website">
@@ -103,15 +103,15 @@
   </div>
 
   <div class="work">
-  <div class="card"><div class="work-heading"><h2 id="conditions" tabindex="-1">투자 조건</h2><a href="#result">결과 보기 ↓</a></div>
+  <div class="card inputs"><div class="work-heading"><h2 id="conditions" tabindex="-1">내 조건 입력</h2><a href="#result">결과 보기 ↓</a></div>
 
     <div class="grid">
-      <div><label for="rate">첫해 인출률</label><input id="rate" type="number" inputmode="decimal" value="4" step="0.25" min="0.1"><div class="unit">% · 시작 자산 대비. 이후 해마다 물가만큼 늘림</div></div>
-      <div><label for="years">인출 기간</label><input id="years" type="number" inputmode="decimal" value="30" step="1" min="1" max="45"><div class="unit">년</div></div>
-      <div><label for="stock">주식 비중</label><input id="stock" type="number" inputmode="decimal" value="75" step="5" min="0" max="100"><div class="unit">% · 나머지는 안전자산, 매월 비중 복원</div></div>
-      <div><label for="bond">안전자산 수익률</label><input id="bond" type="number" inputmode="decimal" value="3" step="0.5"><div class="unit">% · 연, 고정 가정</div></div>
-      <div><label for="div">주식 배당 수익률</label><input id="div" type="number" inputmode="decimal" value="2" step="0.25" min="0"><div class="unit">% · 가격지수에 더해 줌(지수 자료는 배당 제외)</div></div>
-      <div><label for="infl">물가상승률</label><input id="infl" type="number" inputmode="decimal" value="2.5" step="0.25"><div class="unit">% · 연, 고정 가정</div></div>
+      <div><label for="rate">첫해 인출률</label><input id="rate" type="number" inputmode="decimal" value="4" step="0.25" min="0.1" aria-describedby="rate-hint"><div class="unit" id="rate-hint">% · 시작 자산 대비. 이후 해마다 물가만큼 늘림</div></div>
+      <div><label for="years">인출 기간</label><input id="years" type="number" inputmode="decimal" value="30" step="1" min="1" max="45" aria-describedby="years-hint"><div class="unit" id="years-hint">년</div></div>
+      <div><label for="stock">주식 비중</label><input id="stock" type="number" inputmode="decimal" value="75" step="5" min="0" max="100" aria-describedby="stock-hint"><div class="unit" id="stock-hint">% · 나머지는 안전자산, 매월 비중 복원</div></div>
+      <div><label for="bond">안전자산 수익률</label><input id="bond" type="number" inputmode="decimal" value="3" step="0.5" aria-describedby="bond-hint"><div class="unit" id="bond-hint">% · 연, 고정 가정</div></div>
+      <div><label for="div">주식 배당 수익률</label><input id="div" type="number" inputmode="decimal" value="2" step="0.25" min="0" aria-describedby="div-hint"><div class="unit" id="div-hint">% · 가격지수에 더해 줌(지수 자료는 배당 제외)</div></div>
+      <div><label for="infl">물가상승률</label><input id="infl" type="number" inputmode="decimal" value="2.5" step="0.25" aria-describedby="infl-hint"><div class="unit" id="infl-hint">% · 연, 고정 가정</div></div>
     </div>
   </div>
 

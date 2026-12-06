@@ -6,7 +6,7 @@
 <title>N년 전 1억 오늘 평가액 계산기 - 읽고 검증하는 도구</title>
 <meta name="description" content="코스피와 S&P500에 N년 전(또는 원하는 날짜)에 투자금을 넣었다면 오늘 얼마가 됐는지, 그 사이 최저 평가액과 최대 낙폭은 얼마였는지 계산합니다. 가격지수 기준.">
 <link rel="stylesheet" href="style.css">
-<link rel="stylesheet" href="calculator.css?v=workspace2">
+<link rel="stylesheet" href="calculator.css?v=input3">
 <style>
   .chart { width: 100%; height: auto; display: block; }
   .chart .ln { fill: none; stroke: var(--accent); stroke-width: 2; vector-effect: non-scaling-stroke; }
@@ -111,7 +111,7 @@
   </div>
 
   <div class="work">
-  <div class="card"><div class="work-heading"><h2 id="conditions" tabindex="-1">투자 조건</h2><a href="#result">결과 보기 ↓</a></div>
+  <div class="card inputs"><div class="work-heading"><h2 id="conditions" tabindex="-1">내 조건 입력</h2><a href="#result">결과 보기 ↓</a></div>
   <div class="tabs" role="group" aria-label="지수">
     <button type="button" id="ixKOSPI" aria-pressed="true">코스피</button>
     <button type="button" id="ixSP500" aria-pressed="false">S&amp;P500</button>
@@ -119,8 +119,8 @@
 
 
     <div class="grid">
-      <div><label for="amt">투자금</label><input id="amt" type="text" inputmode="numeric" value="100,000,000"><div class="unit">원</div></div>
-      <div><label for="start">투자 시작일</label><input id="start" type="date"><div class="unit" id="rangeNote"></div></div>
+      <div><label for="amt">투자금</label><input id="amt" type="text" inputmode="numeric" value="100,000,000" aria-describedby="amt-hint"><div class="unit" id="amt-hint">원</div></div>
+      <div><label for="start">투자 시작일</label><input id="start" type="date" aria-describedby="rangeNote"><div class="unit" id="rangeNote"></div></div>
     </div>
     <div class="quick" id="quick"></div>
   </div>

@@ -6,7 +6,7 @@
 <title>포지션 사이징 계산기 - 읽고 검증하는 도구</title>
 <meta name="description" content="계좌 크기, 한 번에 감수할 손실 %, 진입가와 손절가를 넣으면 몇 주를 사야 하는지, 계좌의 몇 %를 투입하는지 계산합니다. 수수료와 슬리피지, 손익비도 함께 보여줍니다.">
 <link rel="stylesheet" href="style.css">
-<link rel="stylesheet" href="calculator.css?v=workspace2">
+<link rel="stylesheet" href="calculator.css?v=input3">
 <link rel="icon" href="/favicon.ico?v=seojin-a" type="image/x-icon">
 <link rel="canonical" href="https://readntest.github.io/sizing.html">
 <meta property="og:type" content="website">
@@ -103,15 +103,15 @@
   </div>
 
   <div class="work">
-  <div class="card"><div class="work-heading"><h2 id="conditions" tabindex="-1">투자 조건</h2><a href="#result">결과 보기 ↓</a></div>
+  <div class="card inputs"><div class="work-heading"><h2 id="conditions" tabindex="-1">내 조건 입력</h2><a href="#result">결과 보기 ↓</a></div>
 
     <div class="grid">
-      <div><label for="acct">계좌 규모</label><input id="acct" type="number" inputmode="decimal" value="10000000" step="1000000" min="0"><div class="unit">원 (달러면 달러 단위로 같게 입력)</div></div>
-      <div><label for="risk">1회 허용 손실</label><input id="risk" type="number" inputmode="decimal" value="1" step="0.25" min="0.01" max="100"><div class="unit">% · 손절 시 계좌에서 잃을 비율</div></div>
-      <div><label for="entry">진입가</label><input id="entry" type="number" inputmode="decimal" value="50000" step="any" min="0"><div class="unit">1주당 가격</div></div>
-      <div><label for="stop">손절가</label><input id="stop" type="number" inputmode="decimal" value="46000" step="any" min="0"><div class="unit">진입가보다 낮으면 매수, 높으면 공매도로 계산</div></div>
-      <div><label for="target">목표가 <small>(선택)</small></label><input id="target" type="number" inputmode="decimal" value="" step="any" min="0" placeholder="비우면 계산 안 함"><div class="unit">손익비·목표 도달 시 이익 계산</div></div>
-      <div><label for="cost">왕복 비용 <small>(선택)</small></label><input id="cost" type="number" inputmode="decimal" value="0.3" step="0.05" min="0"><div class="unit">% · 수수료·세금·슬리피지, 매수금액 대비</div></div>
+      <div><label for="acct">계좌 규모</label><input id="acct" type="number" inputmode="decimal" value="10000000" step="1000000" min="0" aria-describedby="acct-hint"><div class="unit" id="acct-hint">원 (달러면 달러 단위로 같게 입력)</div></div>
+      <div><label for="risk">1회 허용 손실</label><input id="risk" type="number" inputmode="decimal" value="1" step="0.25" min="0.01" max="100" aria-describedby="risk-hint"><div class="unit" id="risk-hint">% · 손절 시 계좌에서 잃을 비율</div></div>
+      <div><label for="entry">진입가</label><input id="entry" type="number" inputmode="decimal" value="50000" step="any" min="0" aria-describedby="entry-hint"><div class="unit" id="entry-hint">1주당 가격</div></div>
+      <div><label for="stop">손절가</label><input id="stop" type="number" inputmode="decimal" value="46000" step="any" min="0" aria-describedby="stop-hint"><div class="unit" id="stop-hint">진입가보다 낮으면 매수, 높으면 공매도로 계산</div></div>
+      <div><label for="target">목표가 <small>(선택)</small></label><input id="target" type="number" inputmode="decimal" value="" step="any" min="0" placeholder="비우면 계산 안 함" aria-describedby="target-hint"><div class="unit" id="target-hint">손익비·목표 도달 시 이익 계산</div></div>
+      <div><label for="cost">왕복 비용 <small>(선택)</small></label><input id="cost" type="number" inputmode="decimal" value="0.3" step="0.05" min="0" aria-describedby="cost-hint"><div class="unit" id="cost-hint">% · 수수료·세금·슬리피지, 매수금액 대비</div></div>
     </div>
   </div>
 

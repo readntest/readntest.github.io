@@ -118,15 +118,29 @@
     min-width: 0
 }
 
-input {
-    background: #faf9f5;
-    border: 1px solid #deded5;
+.inputs :is(input, select) {
+    min-width: 0;
+    min-height: 50px;
+    background: #fff;
+    color: #183e31;
+    border: 2px solid #698476;
+    border-radius: 9px;
+    padding: 10px 12px;
+    font-size: 17px;
     font-weight: 650;
-    border-radius: 9px
+    font-variant-numeric: tabular-nums;
 }
+.inputs :is(input, select):hover { border-color: var(--accent); }
+.work .inputs :is(input, select):focus {
+    border-color: #195b42;
+    outline: 3px solid #8cbda6;
+    outline-offset: 2px;
+}
+.inputs label { color: #253e32; }
+.inputs label:has(+ :focus) { color: #15533c; }
 
 .summary {
-    background: #eff5ed
+    background: #fafbf7
 }
 
 .big {
@@ -250,7 +264,7 @@ input {
 .work-heading h2 { margin: 0; scroll-margin-top: 16px; }
 .work-heading a { display: none; }
 .work > .card { border-radius: 6px 6px 16px 16px; border-top: 3px solid var(--line); }
-.work > .summary { border-top-color: var(--accent); }
+.work > .inputs { background: #edf5ee; border-top-color: var(--accent); }
 .summary .big { font-size: clamp(28px, 3vw, 42px); font-variant-numeric: tabular-nums; }
 .summary .big small { display: block; margin-top: 7px; font-size: 14px; line-height: 1.55; }
 .summary .warn { color: #915315; }

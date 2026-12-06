@@ -6,7 +6,7 @@
 <title>손실 회복 계산기 - 읽고 검증하는 도구</title>
 <meta name="description" content="-30% 손실을 만회하려면 몇 % 올라야 하는지, 연 수익률 기준 회복에 몇 년 걸리는지 계산합니다. 하락률과 필요한 상승률의 비대칭을 표로 확인하세요.">
 <link rel="stylesheet" href="style.css">
-<link rel="stylesheet" href="calculator.css?v=workspace2">
+<link rel="stylesheet" href="calculator.css?v=input3">
 <link rel="icon" href="/favicon.ico?v=seojin-a" type="image/x-icon">
 <link rel="canonical" href="https://readntest.github.io/loss.html">
 <meta property="og:type" content="website">
@@ -103,7 +103,7 @@
   </div>
 
   <div class="work">
-  <div class="card"><div class="work-heading"><h2 id="conditions" tabindex="-1">투자 조건</h2><a href="#result">결과 보기 ↓</a></div>
+  <div class="card inputs"><div class="work-heading"><h2 id="conditions" tabindex="-1">내 조건 입력</h2><a href="#result">결과 보기 ↓</a></div>
   <div class="tabs" role="group" aria-label="입력 방식">
     <button type="button" id="m1" aria-pressed="true">하락률로 입력</button>
     <button type="button" id="m2" aria-pressed="false">원금·현재 금액으로 입력</button>
@@ -111,11 +111,11 @@
 
 
     <div class="grid">
-      <div id="boxD"><label for="drop">하락률</label><input id="drop" type="number" inputmode="decimal" value="30" step="1" min="0.1" max="99.9"><div class="unit">% (30 = 고점 대비 -30%)</div></div>
-      <div id="boxP" hidden><label for="orig">원금(또는 고점 금액)</label><input id="orig" type="number" inputmode="decimal" value="10000000" step="100000"><div class="unit">원</div></div>
-      <div id="boxC" hidden><label for="cur">현재 금액</label><input id="cur" type="number" inputmode="decimal" value="7000000" step="100000"><div class="unit">원</div></div>
-      <div><label for="rate">앞으로 기대하는 연 수익률</label><input id="rate" type="number" inputmode="decimal" value="7" step="0.5"><div class="unit">% (복리, 매년 같다고 가정)</div></div>
-      <div><label for="add">매년 추가로 넣는 금액 <small>(선택)</small></label><input id="add" type="number" inputmode="decimal" value="0" step="100000" min="0"><div class="unit">원 · 0이면 추가 납입 없음. 금액 입력 방식에서만 반영</div></div>
+      <div id="boxD"><label for="drop">하락률</label><input id="drop" type="number" inputmode="decimal" value="30" step="1" min="0.1" max="99.9" aria-describedby="drop-hint"><div class="unit" id="drop-hint">% (30 = 고점 대비 -30%)</div></div>
+      <div id="boxP" hidden><label for="orig">원금(또는 고점 금액)</label><input id="orig" type="number" inputmode="decimal" value="10000000" step="100000" aria-describedby="orig-hint"><div class="unit" id="orig-hint">원</div></div>
+      <div id="boxC" hidden><label for="cur">현재 금액</label><input id="cur" type="number" inputmode="decimal" value="7000000" step="100000" aria-describedby="cur-hint"><div class="unit" id="cur-hint">원</div></div>
+      <div><label for="rate">앞으로 기대하는 연 수익률</label><input id="rate" type="number" inputmode="decimal" value="7" step="0.5" aria-describedby="rate-hint"><div class="unit" id="rate-hint">% (복리, 매년 같다고 가정)</div></div>
+      <div><label for="add">매년 추가로 넣는 금액 <small>(선택)</small></label><input id="add" type="number" inputmode="decimal" value="0" step="100000" min="0" aria-describedby="add-hint"><div class="unit" id="add-hint">원 · 0이면 추가 납입 없음. 금액 입력 방식에서만 반영</div></div>
     </div>
   </div>
 

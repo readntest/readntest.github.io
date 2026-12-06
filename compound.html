@@ -6,7 +6,7 @@
 <title>복리 계산기 - 읽고 검증하는 도구</title>
 <meta name="description" content="일시금과 월 적립을 함께 넣어 복리로 불어나는 금액을 계산합니다. 목표 금액까지 걸리는 기간, 단리와의 차이, 연도별 표를 보여줍니다.">
 <link rel="stylesheet" href="style.css">
-<link rel="stylesheet" href="calculator.css?v=workspace2">
+<link rel="stylesheet" href="calculator.css?v=input3">
 <link rel="icon" href="/favicon.ico?v=seojin-a" type="image/x-icon">
 <link rel="canonical" href="https://readntest.github.io/compound.html">
 <meta property="og:type" content="website">
@@ -103,7 +103,7 @@
   </div>
 
   <div class="work">
-  <div class="card"><div class="work-heading"><h2 id="conditions" tabindex="-1">투자 조건</h2><a href="#result">결과 보기 ↓</a></div>
+  <div class="card inputs"><div class="work-heading"><h2 id="conditions" tabindex="-1">내 조건 입력</h2><a href="#result">결과 보기 ↓</a></div>
   <div class="tabs" role="group" aria-label="계산 방식">
     <button type="button" id="m1" aria-pressed="true">기간 → 최종 금액</button>
     <button type="button" id="m2" aria-pressed="false">목표 금액 → 걸리는 기간</button>
@@ -111,12 +111,12 @@
 
 
     <div class="grid">
-      <div><label for="init">처음 넣는 돈</label><input id="init" type="text" inputmode="numeric" value="10,000,000"><div class="unit">원, 일시금</div></div>
-      <div><label for="pay">월 적립액</label><input id="pay" type="text" inputmode="numeric" value="300,000"><div class="unit">원, 매월 말 납입 (없으면 0)</div></div>
-      <div><label for="ret">연 수익률(복리)</label><input id="ret" type="number" inputmode="decimal" value="6" step="0.5"><div class="unit">%, 1년 동안 불어나는 비율</div></div>
-      <div id="boxYears"><label for="years">기간</label><input id="years" type="number" inputmode="decimal" value="15" step="1" min="1"><div class="unit">년</div></div>
-      <div id="boxGoal" hidden><label for="goal">목표 금액</label><input id="goal" type="text" inputmode="numeric" value="300,000,000"><div class="unit">원</div></div>
-      <div><label for="infl">연 물가상승률</label><input id="infl" type="number" inputmode="decimal" value="2.5" step="0.1"><div class="unit">%, 지금 돈 가치로 환산</div></div>
+      <div><label for="init">처음 넣는 돈</label><input id="init" type="text" inputmode="numeric" value="10,000,000" aria-describedby="init-hint"><div class="unit" id="init-hint">원, 일시금</div></div>
+      <div><label for="pay">월 적립액</label><input id="pay" type="text" inputmode="numeric" value="300,000" aria-describedby="pay-hint"><div class="unit" id="pay-hint">원, 매월 말 납입 (없으면 0)</div></div>
+      <div><label for="ret">연 수익률(복리)</label><input id="ret" type="number" inputmode="decimal" value="6" step="0.5" aria-describedby="ret-hint"><div class="unit" id="ret-hint">%, 1년 동안 불어나는 비율</div></div>
+      <div id="boxYears"><label for="years">기간</label><input id="years" type="number" inputmode="decimal" value="15" step="1" min="1" aria-describedby="years-hint"><div class="unit" id="years-hint">년</div></div>
+      <div id="boxGoal" hidden><label for="goal">목표 금액</label><input id="goal" type="text" inputmode="numeric" value="300,000,000" aria-describedby="goal-hint"><div class="unit" id="goal-hint">원</div></div>
+      <div><label for="infl">연 물가상승률</label><input id="infl" type="number" inputmode="decimal" value="2.5" step="0.1" aria-describedby="infl-hint"><div class="unit" id="infl-hint">%, 지금 돈 가치로 환산</div></div>
     </div>
   </div>
 

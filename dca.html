@@ -6,7 +6,7 @@
 <title>월 적립 금액 계산기 - 읽고 검증하는 도구</title>
 <meta name="description" content="매달 얼마를 모으면 N년 뒤 얼마가 되는지, 목표 금액에 필요한 월 적립액은 얼마인지 계산합니다. 물가와 세금 반영 옵션이 있습니다.">
 <link rel="stylesheet" href="style.css">
-<link rel="stylesheet" href="calculator.css?v=workspace2">
+<link rel="stylesheet" href="calculator.css?v=input3">
 <link rel="icon" href="/favicon.ico?v=seojin-a" type="image/x-icon">
 <link rel="canonical" href="https://readntest.github.io/dca.html">
 <meta property="og:type" content="website">
@@ -103,7 +103,7 @@
   </div>
 
   <div class="work">
-  <div class="card"><div class="work-heading"><h2 id="conditions" tabindex="-1">투자 조건</h2><a href="#result">결과 보기 ↓</a></div>
+  <div class="card inputs"><div class="work-heading"><h2 id="conditions" tabindex="-1">내 조건 입력</h2><a href="#result">결과 보기 ↓</a></div>
   <div class="tabs" role="group" aria-label="계산 방식">
     <button type="button" id="m1" aria-pressed="true">월 적립액 → 최종 금액</button>
     <button type="button" id="m2" aria-pressed="false">목표 금액 → 필요한 월 적립액</button>
@@ -111,12 +111,12 @@
 
 
     <div class="grid">
-      <div id="boxPay"><label for="pay">월 적립액</label><input id="pay" type="text" inputmode="numeric" value="500,000"><div class="unit">원, 매월 말 납입</div></div>
-      <div id="boxGoal" hidden><label for="goal">목표 금액</label><input id="goal" type="text" inputmode="numeric" value="100,000,000"><div class="unit">원</div></div>
-      <div><label for="years">적립 기간</label><input id="years" type="number" inputmode="decimal" value="10" step="1" min="1"><div class="unit">년</div></div>
-      <div><label for="ret">연 수익률(복리)</label><input id="ret" type="number" inputmode="decimal" value="7" step="0.5"><div class="unit">%, 세전·비용 차감 전</div></div>
-      <div><label for="infl">연 물가상승률</label><input id="infl" type="number" inputmode="decimal" value="2.5" step="0.1"><div class="unit">%, 지금 돈 가치로 환산할 때</div></div>
-      <div><label for="tax">이익에 붙는 세율</label><input id="tax" type="number" inputmode="decimal" value="0" step="1" min="0" max="100"><div class="unit">%, 끝에 한 번 내는 것으로 단순화 (0이면 무시)</div></div>
+      <div id="boxPay"><label for="pay">월 적립액</label><input id="pay" type="text" inputmode="numeric" value="500,000" aria-describedby="pay-hint"><div class="unit" id="pay-hint">원, 매월 말 납입</div></div>
+      <div id="boxGoal" hidden><label for="goal">목표 금액</label><input id="goal" type="text" inputmode="numeric" value="100,000,000" aria-describedby="goal-hint"><div class="unit" id="goal-hint">원</div></div>
+      <div><label for="years">적립 기간</label><input id="years" type="number" inputmode="decimal" value="10" step="1" min="1" aria-describedby="years-hint"><div class="unit" id="years-hint">년</div></div>
+      <div><label for="ret">연 수익률(복리)</label><input id="ret" type="number" inputmode="decimal" value="7" step="0.5" aria-describedby="ret-hint"><div class="unit" id="ret-hint">%, 세전·비용 차감 전</div></div>
+      <div><label for="infl">연 물가상승률</label><input id="infl" type="number" inputmode="decimal" value="2.5" step="0.1" aria-describedby="infl-hint"><div class="unit" id="infl-hint">%, 지금 돈 가치로 환산할 때</div></div>
+      <div><label for="tax">이익에 붙는 세율</label><input id="tax" type="number" inputmode="decimal" value="0" step="1" min="0" max="100" aria-describedby="tax-hint"><div class="unit" id="tax-hint">%, 끝에 한 번 내는 것으로 단순화 (0이면 무시)</div></div>
     </div>
   </div>
 

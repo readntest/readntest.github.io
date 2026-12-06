@@ -6,7 +6,7 @@
 <title>파산 확률 시뮬레이터 - 읽고 검증하는 도구</title>
 <meta name="description" content="승률, 손익비, 1회 베팅 비중을 넣으면 거래를 반복했을 때 계좌가 일정 수준 이하로 무너질 확률을 몬테카를로로 계산합니다. 같은 전략도 비중에 따라 결과가 크게 달라집니다.">
 <link rel="stylesheet" href="style.css">
-<link rel="stylesheet" href="calculator.css?v=workspace2">
+<link rel="stylesheet" href="calculator.css?v=input3">
 <link rel="icon" href="/favicon.ico?v=seojin-a" type="image/x-icon">
 <link rel="canonical" href="https://readntest.github.io/ruin.html">
 <meta property="og:type" content="website">
@@ -103,16 +103,16 @@
   </div>
 
   <div class="work">
-  <div class="card"><div class="work-heading"><h2 id="conditions" tabindex="-1">투자 조건</h2><a href="#result">결과 보기 ↓</a></div>
+  <div class="card inputs"><div class="work-heading"><h2 id="conditions" tabindex="-1">내 조건 입력</h2><a href="#result">결과 보기 ↓</a></div>
 
     <div class="grid">
-      <div><label for="win">승률</label><input id="win" type="number" inputmode="decimal" value="40" step="1" min="0" max="100"><div class="unit">%</div></div>
-      <div><label for="rr">손익비</label><input id="rr" type="number" inputmode="decimal" value="2" step="0.1" min="0.1"><div class="unit">평균 이익 ÷ 평균 손실 (2 = 이익이 손실의 2배)</div></div>
-      <div><label for="risk">1회 손실 폭(계좌 대비)</label><input id="risk" type="number" inputmode="decimal" value="2" step="0.5" min="0.1" max="100"><div class="unit">% · 손절 시 계좌에서 잃는 비율</div></div>
-      <div><label for="n">거래 횟수</label><input id="n" type="number" inputmode="decimal" value="200" step="50" min="1" max="5000"><div class="unit">회 (최대 5,000)</div></div>
-      <div><label for="ruin">파산 기준</label><input id="ruin" type="number" inputmode="decimal" value="50" step="5" min="1" max="100"><div class="unit">% · 시작 자본 대비 이만큼 잃으면 파산</div></div>
-      <div><label for="cost">거래당 비용 <small>(선택)</small></label><input id="cost" type="number" inputmode="decimal" value="0" step="0.05" min="0"><div class="unit">% · 거래 1회마다 계좌에서 빠지는 수수료·슬리피지</div></div>
-      <div><label for="sizing">베팅 방식</label><select id="sizing"><option value="c">복리: 현재 자본 기준</option><option value="f">고정: 시작 자본 기준</option></select><div class="unit">복리는 이익이 쌓이면 베팅도 커집니다</div></div>
+      <div><label for="win">승률</label><input id="win" type="number" inputmode="decimal" value="40" step="1" min="0" max="100" aria-describedby="win-hint"><div class="unit" id="win-hint">%</div></div>
+      <div><label for="rr">손익비</label><input id="rr" type="number" inputmode="decimal" value="2" step="0.1" min="0.1" aria-describedby="rr-hint"><div class="unit" id="rr-hint">평균 이익 ÷ 평균 손실 (2 = 이익이 손실의 2배)</div></div>
+      <div><label for="risk">1회 손실 폭(계좌 대비)</label><input id="risk" type="number" inputmode="decimal" value="2" step="0.5" min="0.1" max="100" aria-describedby="risk-hint"><div class="unit" id="risk-hint">% · 손절 시 계좌에서 잃는 비율</div></div>
+      <div><label for="n">거래 횟수</label><input id="n" type="number" inputmode="decimal" value="200" step="50" min="1" max="5000" aria-describedby="n-hint"><div class="unit" id="n-hint">회 (최대 5,000)</div></div>
+      <div><label for="ruin">파산 기준</label><input id="ruin" type="number" inputmode="decimal" value="50" step="5" min="1" max="100" aria-describedby="ruin-hint"><div class="unit" id="ruin-hint">% · 시작 자본 대비 이만큼 잃으면 파산</div></div>
+      <div><label for="cost">거래당 비용 <small>(선택)</small></label><input id="cost" type="number" inputmode="decimal" value="0" step="0.05" min="0" aria-describedby="cost-hint"><div class="unit" id="cost-hint">% · 거래 1회마다 계좌에서 빠지는 수수료·슬리피지</div></div>
+      <div><label for="sizing">베팅 방식</label><select id="sizing" aria-describedby="sizing-hint"><option value="c">복리: 현재 자본 기준</option><option value="f">고정: 시작 자본 기준</option></select><div class="unit" id="sizing-hint">복리는 이익이 쌓이면 베팅도 커집니다</div></div>
     </div>
   </div>
 
