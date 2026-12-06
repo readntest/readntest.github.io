@@ -236,3 +236,35 @@ input {
         font-size: clamp(24px, 6vw, 33px)
     }
 }
+
+/* Keep the reading order stable as the two panels stack. */
+.work-heading {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 12px;
+    margin-bottom: 18px;
+}
+.work-heading h2 { margin: 0; scroll-margin-top: 16px; }
+.work-heading a { display: none; }
+.work > .card { border-radius: 6px 6px 16px 16px; border-top: 3px solid var(--line); }
+.work > .summary { border-top-color: var(--accent); }
+.summary .big { font-size: clamp(28px, 3vw, 42px); font-variant-numeric: tabular-nums; }
+.summary .big small { display: block; margin-top: 7px; font-size: 14px; line-height: 1.55; }
+.summary .warn { color: #915315; }
+.summary .kpi { background: transparent; border-top: 1px solid #c8d8c9; padding: 12px 0; border-radius: 0; }
+.summary .kpis { column-gap: 20px; row-gap: 0; }
+.summary .kpi .v { font-variant-numeric: tabular-nums; }
+.grid label { color: var(--ink); font-weight: 650; }
+.wrap > h2, #faq > h2 { margin-top: 38px; }
+.scroll th { background: #f1f5ef; color: #415449; }
+.scroll td { font-variant-numeric: tabular-nums; }
+.work :focus-visible, .wrap summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+@media (max-width: 760px) {
+    .work-heading { align-items: center; padding-bottom: 8px; margin-bottom: 14px; }
+    .work-heading a { display: inline-flex; align-items: center; min-height: 44px; padding-inline: 6px; color: var(--accent); font-size: 14px; font-weight: 650; }
+    .tabs button { min-height: 44px; font-size: 14px; }
+    .work { gap: 16px; }
+}

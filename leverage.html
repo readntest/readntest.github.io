@@ -6,7 +6,7 @@
 <title>레버리지 ETF 적립 시뮬레이터 - 읽고 검증하는 도구</title>
 <meta name="description" content="지수의 수익률과 변동성을 넣으면 1배·2배·3배 레버리지 ETF에 매달 적립했을 때의 평균적인 결과와 변동성 잠식 효과를 보여줍니다.">
 <link rel="stylesheet" href="style.css">
-<link rel="stylesheet" href="calculator.css?v=seojin1">
+<link rel="stylesheet" href="calculator.css?v=workspace2">
 <link rel="icon" href="/favicon.ico?v=seojin-a" type="image/x-icon">
 <link rel="canonical" href="https://readntest.github.io/leverage.html">
 <meta property="og:type" content="website">
@@ -103,7 +103,7 @@
   </div>
 
   <div class="work">
-  <div class="card"><h2>투자 조건</h2>
+  <div class="card"><div class="work-heading"><h2 id="conditions" tabindex="-1">투자 조건</h2><a href="#result">결과 보기 ↓</a></div>
 
     <div class="grid">
       <div><label for="pay">월 적립액</label><input id="pay" type="text" inputmode="numeric" value="500,000"><div class="unit">원, 매월 말</div></div>
@@ -115,7 +115,7 @@
     </div>
   </div>
 
-  <div class="card summary"><h2>계산 결과</h2><div id="out"></div></div>
+  <div class="card summary"><div class="work-heading"><h2 id="result" tabindex="-1">계산 결과</h2><a href="#conditions">조건 수정 ↑</a></div><div id="out"></div></div>
   </div>
   <p class="lead">지수의 연 수익률과 변동성을 넣으면, 같은 지수를 1배·2배·3배로 매달 적립했을 때 <b>평균적으로</b> 어떻게 되는지 보여줍니다. 3배는 지수 수익률의 3배가 아니라, 변동성 때문에 그보다 훨씬 낮아질 수 있습니다.</p>
 

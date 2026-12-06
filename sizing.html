@@ -6,7 +6,7 @@
 <title>포지션 사이징 계산기 - 읽고 검증하는 도구</title>
 <meta name="description" content="계좌 크기, 한 번에 감수할 손실 %, 진입가와 손절가를 넣으면 몇 주를 사야 하는지, 계좌의 몇 %를 투입하는지 계산합니다. 수수료와 슬리피지, 손익비도 함께 보여줍니다.">
 <link rel="stylesheet" href="style.css">
-<link rel="stylesheet" href="calculator.css?v=seojin1">
+<link rel="stylesheet" href="calculator.css?v=workspace2">
 <link rel="icon" href="/favicon.ico?v=seojin-a" type="image/x-icon">
 <link rel="canonical" href="https://readntest.github.io/sizing.html">
 <meta property="og:type" content="website">
@@ -103,7 +103,7 @@
   </div>
 
   <div class="work">
-  <div class="card"><h2>투자 조건</h2>
+  <div class="card"><div class="work-heading"><h2 id="conditions" tabindex="-1">투자 조건</h2><a href="#result">결과 보기 ↓</a></div>
 
     <div class="grid">
       <div><label for="acct">계좌 규모</label><input id="acct" type="number" inputmode="decimal" value="10000000" step="1000000" min="0"><div class="unit">원 (달러면 달러 단위로 같게 입력)</div></div>
@@ -115,7 +115,7 @@
     </div>
   </div>
 
-  <div class="card summary"><h2>계산 결과</h2><div id="out"></div></div>
+  <div class="card summary"><div class="work-heading"><h2 id="result" tabindex="-1">계산 결과</h2><a href="#conditions">조건 수정 ↑</a></div><div id="out"></div></div>
   </div>
   <p class="lead">"얼마를 살까"를 금액이 아니라 "손절하면 계좌의 몇 %를 잃을까"로 정합니다. 손절가를 먼저 정하면 살 수 있는 수량이 정해집니다.</p>
 

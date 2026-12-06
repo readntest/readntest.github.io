@@ -6,7 +6,7 @@
 <title>월 적립 금액 계산기 - 읽고 검증하는 도구</title>
 <meta name="description" content="매달 얼마를 모으면 N년 뒤 얼마가 되는지, 목표 금액에 필요한 월 적립액은 얼마인지 계산합니다. 물가와 세금 반영 옵션이 있습니다.">
 <link rel="stylesheet" href="style.css">
-<link rel="stylesheet" href="calculator.css?v=seojin1">
+<link rel="stylesheet" href="calculator.css?v=workspace2">
 <link rel="icon" href="/favicon.ico?v=seojin-a" type="image/x-icon">
 <link rel="canonical" href="https://readntest.github.io/dca.html">
 <meta property="og:type" content="website">
@@ -103,7 +103,7 @@
   </div>
 
   <div class="work">
-  <div class="card"><h2>투자 조건</h2>
+  <div class="card"><div class="work-heading"><h2 id="conditions" tabindex="-1">투자 조건</h2><a href="#result">결과 보기 ↓</a></div>
   <div class="tabs" role="group" aria-label="계산 방식">
     <button type="button" id="m1" aria-pressed="true">월 적립액 → 최종 금액</button>
     <button type="button" id="m2" aria-pressed="false">목표 금액 → 필요한 월 적립액</button>
@@ -120,7 +120,7 @@
     </div>
   </div>
 
-  <div class="card summary"><h2>계산 결과</h2><div id="out"></div></div>
+  <div class="card summary"><div class="work-heading"><h2 id="result" tabindex="-1">계산 결과</h2><a href="#conditions">조건 수정 ↑</a></div><div id="out"></div></div>
   </div>
   <p class="lead">매달 같은 금액을 넣었을 때 N년 뒤 얼마가 되는지, 또는 목표 금액을 만들려면 매달 얼마가 필요한지 계산합니다.</p>
 

@@ -83,7 +83,7 @@ a{color:var(--acc)}
     })(window, document, "clarity", "script", "ze0av5d5z8");
 </script>
 <!-- End Microsoft Clarity -->
-<link rel="stylesheet" href="../game-theme.css?v=seojin1">
+<link rel="stylesheet" href="../game-theme.css?v=workspace2">
 </head>
 <body>
 <!-- Google Tag Manager (noscript) -->
@@ -100,12 +100,12 @@ a{color:var(--acc)}
 
   <div id="menu">
     <div class="card">
-      <b>규칙 (블로그 백테스트와 같은 v2.2)</b>
-      <div class="sub" style="line-height:1.65;margin-top:4px">
+      <p class="objective">250거래일을 진행하며 손실 구간에서 계속 매수할지, 멈출지 결정해요.</p>
+      <details class="rules"><summary>규칙 (블로그 백테스트와 같은 v2.2) 보기</summary><div class="sub" style="line-height:1.65;margin-top:4px">
         총 투자금을 40등분(1회분)해 매일 종가에 규칙대로 삽니다. <b>T</b> = 누적 매수 원가 ÷ 1회분, <b>별%</b> = 10 − T/2, <b>별가격</b> = 평단 × (1+별%).<br>
         <b>매수</b>: T&lt;20이면 1회분의 절반은 종가≤평단, 절반은 종가≤별가격일 때. T≥20이면 종가≤별가격일 때 1회분. <b>매도</b>: 종가≥별가격이면 1/4 매도, 종가≥평단×1.1이면 전량 매도. 40회를 다 쓰면 1/4을 정리(쿼터손절). 사이클이 끝나면 전체 현금으로 다시 40등분합니다. 수수료 0.1%(편도), 모든 체결은 종가입니다.<br>
         게임은 <b>자동으로 진행</b>되고, 평가손실이 -15·-25·-35·-45%에 닿거나 쿼터손절이 나오면 <b>멈춰서 선택</b>하게 합니다. 규칙대로 계속할지, 손절할지, 더 살지, 쉴지 고르세요. 끝나면 <b>규칙대로만 했을 때</b>, <b>그냥 사서 들고 있었을 때</b>와 비교합니다.
-      </div>
+      </div></details>
       <div class="sub warn" style="margin-top:6px">원문이 아니라 공개 정리글을 참고해 구현한 규칙이며, 실제 방식과 다를 수 있습니다. 구간에는 닷컴 버블·금융위기처럼 -90%까지 내려간 시기도 포함됩니다.</div>
       <button class="pri" id="startBtn" style="width:100%;margin-top:10px">⚡ 시작</button>
     </div>

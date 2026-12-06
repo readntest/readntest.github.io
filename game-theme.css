@@ -109,3 +109,33 @@
 
 #expBtns { flex-wrap: wrap; }
 #expBtns button { min-width: 50px; padding-inline: 8px; }
+
+/* Match the tool directory while keeping the chart and its controls together. */
+.wrap { word-break: keep-all; overflow-wrap: break-word; }
+#menu { margin-top: 18px; }
+#menu > .card, #play > .card, #game > .card, #end > .card {
+    border-radius: 5px 5px 16px 16px;
+    border-top: 3px solid var(--line);
+}
+#menu > .card:first-child, #end > .card, #play > .card:has(#next) { border-top-color: var(--acc); }
+.objective { margin: 0 0 10px; font-size: 17px; font-weight: 700; line-height: 1.5; }
+.rules { padding-block: 4px 10px; border-bottom: 1px solid var(--line); }
+.rules summary { width: fit-content; padding-block: 6px; cursor: pointer; color: var(--acc); font-weight: 650; }
+.rules .sub { max-width: 62ch; }
+#game > .row.sp.sub, #play .row:has(#pProg) {
+    padding: 10px 0;
+    gap: 10px;
+    flex-wrap: wrap;
+    font-variant-numeric: tabular-nums;
+}
+#prog, #pProg { color: var(--tx); font-weight: 700; }
+#ctl { background: var(--card); border: 1px solid var(--line); border-top: 3px solid var(--acc); border-radius: 5px 5px 14px 14px; padding: 12px; }
+#q1 .card { border-top: 3px solid var(--acc); }
+#menu button.pri, #ctl button.pri, #play button.pri { min-height: 44px; }
+.wrap button:focus-visible, .wrap summary:focus-visible, .site a:focus-visible { outline: 3px solid var(--acc); outline-offset: 3px; }
+.wrap:has(#menu.hide) > .sub { display: none; }
+@media (max-width: 420px) {
+    #ctl .row { flex-wrap: wrap; }
+    #expBtns button { flex: 1 1 42px; min-width: 40px; }
+    #ctl.row button { padding-inline: 6px; }
+}

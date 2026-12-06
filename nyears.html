@@ -6,7 +6,7 @@
 <title>N년 전 1억 오늘 평가액 계산기 - 읽고 검증하는 도구</title>
 <meta name="description" content="코스피와 S&P500에 N년 전(또는 원하는 날짜)에 투자금을 넣었다면 오늘 얼마가 됐는지, 그 사이 최저 평가액과 최대 낙폭은 얼마였는지 계산합니다. 가격지수 기준.">
 <link rel="stylesheet" href="style.css">
-<link rel="stylesheet" href="calculator.css?v=seojin1">
+<link rel="stylesheet" href="calculator.css?v=workspace2">
 <style>
   .chart { width: 100%; height: auto; display: block; }
   .chart .ln { fill: none; stroke: var(--accent); stroke-width: 2; vector-effect: non-scaling-stroke; }
@@ -111,7 +111,7 @@
   </div>
 
   <div class="work">
-  <div class="card"><h2>투자 조건</h2>
+  <div class="card"><div class="work-heading"><h2 id="conditions" tabindex="-1">투자 조건</h2><a href="#result">결과 보기 ↓</a></div>
   <div class="tabs" role="group" aria-label="지수">
     <button type="button" id="ixKOSPI" aria-pressed="true">코스피</button>
     <button type="button" id="ixSP500" aria-pressed="false">S&amp;P500</button>
@@ -125,7 +125,7 @@
     <div class="quick" id="quick"></div>
   </div>
 
-  <div class="card summary"><h2>계산 결과</h2><div id="out"></div></div>
+  <div class="card summary"><div class="work-heading"><h2 id="result" tabindex="-1">계산 결과</h2><a href="#conditions">조건 수정 ↑</a></div><div id="out"></div></div>
   </div>
   <p class="lead">코스피나 S&amp;P500에 원하는 날짜에 한 번 넣고 그대로 뒀다면 오늘 얼마가 됐을까요? 그 사이 가장 낮았던 때와 가장 크게 빠졌던 폭도 같이 봅니다.</p>
 
