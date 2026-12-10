@@ -149,6 +149,7 @@ const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v)
 const W=DATA.warm,LEN=DATA.len,TURN=10,COST=.001,EXPS=[0,.25,.5,.75,1];
 const MKG={US:['S&P500','나스닥 종합'],KR:['코스피'],JP:['닛케이225']};
 let st=store.get('bear_stats',{n:0,sum:0,best:null,wins:0});
+let decisions = [];
 let mk='ALL',sc=null,i=0,eq=100,eqH=[100],expH=[],exp=1,sel=1,used=[];
 
 document.querySelectorAll('#mkSeg button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#mkSeg button').forEach(x=>x.classList.remove('on'));b.classList.add('on');mk=b.dataset.k;document.querySelectorAll('#mkSeg button').forEach(x=>x.setAttribute('aria-pressed',x===b))});
@@ -163,7 +164,7 @@ function pickScenario(){
   const s=p[Math.floor(Math.random()*p.length)];used.push(s);return s;
 }
 $('#startBtn').onclick=()=>{
-  sc=pickScenario();i=0;eq=100;eqH=[100];expH=[];exp=1;sel=1;
+  sc=pickScenario();decisions=[];i=0;eq=100;eqH=[100];expH=[];exp=1;sel=1;
   sc.ma50=ma(sc.c,50);sc.ma200=ma(sc.c,200);
   $('#menu').classList.add('hide');$('#end').classList.add('hide');$('#game').classList.remove('hide');$('#ctl').classList.remove('hide');
   buildBtns();refresh();
@@ -201,14 +202,17 @@ function draw(){
   g.fillStyle='#8f9bab';g.fillText('시작',x(W)+3,12);
   g.strokeStyle='#f5b84a';g.lineWidth=2.2;g.beginPath();eqH.forEach((v,k)=>{const j=W+k;if(j<a)return;k?g.lineTo(x(j),y(v)):g.moveTo(x(j),y(v))});g.stroke();
 }
-function advance(days){
+function advance(days, holdToEnd=false){
+  const start=i, before=eq, previous=exp;
   const n=Math.min(days,LEN-i);
   const dExp=Math.abs(sel-exp);if(dExp>0)eq*=1-COST*dExp;exp=sel;
   for(let k=0;k<n;k++){const r=px(i+k+1)/px(i+k)-1;eq*=1+exp*r;eqH.push(eq);expH.push(exp)}
   i+=n;
+  decisions.push({start,end:i,previous,chosen:sel,holdToEnd,
+    market:(px(i)/px(start)-1)*100, account:(eq/before-1)*100});
 }
 $('#goBtn').onclick=()=>{advance(TURN);i>=LEN?finish():(buildBtns(),refresh())};
-$('#restBtn').onclick=()=>{advance(LEN-i);finish()};
+$('#restBtn').onclick=()=>{advance(LEN-i,true);finish()};
 window.addEventListener('resize',()=>{if(sc&&!$('#game').classList.contains('hide'))draw()});
 
 function mdd(a){let pk=a[0],m=0;a.forEach(v=>{pk=Math.max(pk,v);m=Math.min(m,v/pk-1)});return m*100}
@@ -244,6 +248,13 @@ function finish(){
       <tr><td>하락 구간 평균 비중</td><td>${down==null?'-':down.toFixed(0)+'%'}</td><td>100%</td><td>50%</td></tr>
       <tr><td>반등 구간 평균 비중</td><td>${reb==null?'-':reb.toFixed(0)+'%'}</td><td>100%</td><td>50%</td></tr>
       <tr><td>저점 ±5일 평균 비중</td><td>${near==null?'-':near.toFixed(0)+'%'}</td><td>100%</td><td>50%</td></tr></table>
+    <details id="replay" open><summary>내 선택 복기 · ${decisions.length}번의 결정</summary>
+      <p class="sub">선택 직전부터 다음 결정까지의 변화입니다. 내 계좌에는 비중 변경 비용이 반영됩니다.</p>
+      <table><thead><tr><th>라운드</th><th>주식 비중</th><th>지수</th><th>내 계좌</th></tr></thead><tbody>
+      ${decisions.map(d=>{
+        const first=d.start/TURN+1, last=Math.ceil(d.end/TURN);
+        return `<tr><td>${first===last?first:first+"~"+last}회${d.holdToEnd?" · 끝까지":""}</td><td>${d.previous*100}% → ${d.chosen*100}%</td><td>${fmt(d.market)}</td><td>${fmt(d.account)}</td></tr>`;
+      }).join("")}</tbody></table></details>
     ${tips.map(t=>`<div class="coach">${t}</div>`).join('')}
     <div class="sub" style="margin-top:8px">점수 = (내 수익 − 50% 고정 수익) + 0.25 × (50% 고정 낙폭 − 내 낙폭), 단위 %p. 아무것도 안 하는 기준(50% 고정)보다 얼마나 나았는지입니다. 10↑ S, 4↑ A, 0↑ B. 항상 현금이나 항상 존버는 판마다 점수 편차가 크고 평균은 낮습니다.</div>
     <div class="row" style="margin-top:10px"><button class="pri grow" id="againBtn">한 판 더</button><button id="copyBtn">결과 복사</button></div>`;

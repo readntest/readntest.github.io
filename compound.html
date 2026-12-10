@@ -124,6 +124,12 @@
   <div class="card summary"><div class="work-heading"><h2 id="result" tabindex="-1">계산 결과</h2><a href="#conditions">조건 수정 ↑</a></div><div id="out"></div></div>
   </div>
 
+  <div class="card" id="compare">
+    <h2>내 조건 A/B 비교</h2>
+    <p>지금 조건을 A로 보관한 뒤 위의 금액이나 기간을 바꿔 보세요. 바꾼 조건이 B에 표시됩니다.</p>
+    <div class="tabs"><button id="saveA" type="button">현재 조건을 A로 보관</button><button id="clearA" type="button" hidden>비교 지우기</button></div>
+    <div id="comparison" class="scroll"></div>
+  </div>
   <h2>연도별 변화</h2>
   <div class="card scroll"><table id="tbl"></table></div>
 
@@ -169,14 +175,43 @@ function value(init, pay, annual, n) {
   return init * Math.pow(1 + r, n) + fvMonthly(pay, annual, n);
 }
 
+let savedA = null;
+let currentB = null;
+const exactWon = value => Math.round(value).toLocaleString("ko-KR") + "원";
+
+function renderComparison() {
+  $("saveA").disabled = !currentB;
+  $("clearA").hidden = !savedA;
+  $("saveA").textContent = savedA ? "현재 조건으로 A 교체" : "현재 조건을 A로 보관";
+  if (!savedA || !currentB) {
+    $("comparison").textContent = savedA ? "A는 보관 중입니다. 계산 가능한 B 조건을 입력해 주세요." : "";
+    return;
+  }
+  const rows = [
+    ["처음 넣는 돈", "init", exactWon], ["월 적립액", "pay", exactWon],
+    ["연 수익률", "rate", pct], ["물가상승률", "infl", pct],
+    ["계산 기준", "basis", String], ["계산 기간", "duration", String],
+    ["낸 원금", "principal", exactWon], ["복리 수익", "gain", exactWon],
+    ["최종 금액", "fv", exactWon], ["지금 돈 가치", "real", exactWon]
+  ];
+  const diff = key => exactWon(currentB[key] - savedA[key]);
+  $("comparison").innerHTML = `<p><b>B − A</b> · 원금 차이 ${diff("principal")} · 수익 차이 ${diff("gain")}</p>
+    <table><thead><tr><th>항목</th><th>보관한 A</th><th>현재 B</th></tr></thead><tbody>` +
+    rows.map(([label,key,format]) => `<tr><th scope="row">${label}</th><td>${format(savedA[key])}</td><td>${format(currentB[key])}</td></tr>`).join("") + "</tbody></table>";
+}
+$("saveA").onclick = () => { if (currentB) savedA = currentB; renderComparison(); };
+$("clearA").onclick = () => { savedA = null; renderComparison(); };
+
 function calc() {
+  currentB = null;
+  renderComparison();
   const init = num("init", 0), pay = num("pay", 0), r = num("ret", 6) / 100, infl = num("infl", 0) / 100;
   let n; // 개월
   if (mode === 1) n = Math.max(Math.round(num("years", 15) * 12), 1);
   else {
     const goal = num("goal", 0);
     if (!(init > 0 || pay > 0)) { $("out").innerHTML = '<span class="warn">처음 넣는 돈이나 월 적립액 중 하나는 0보다 커야 합니다.</span>'; $("tbl").innerHTML = ""; return; }
-    if (value(init, pay, r, 1200) < goal) { $("out").innerHTML = '<span class="warn">100년 안에 도달하지 못하는 조건입니다. 수익률이나 적립액을 올려 보세요.</span>'; $("tbl").innerHTML = ""; return; }
+    if (init < goal && value(init, pay, r, 1200) < goal) { $("out").innerHTML = '<span class="warn">100년 안에 도달하지 못하는 조건입니다. 수익률이나 적립액을 올려 보세요.</span>'; $("tbl").innerHTML = ""; return; }
     if (init >= goal) n = 0;
     else { let lo = 0, hi = 1200; while (hi - lo > 1) { const mid = (lo + hi) >> 1; if (value(init, pay, r, mid) >= goal) hi = mid; else lo = mid; } n = hi; }
   }
@@ -186,6 +221,11 @@ function calc() {
   const simpleFv = init * (1 + r * years) + pay * (n + r * ((n - 1) * n / 2) / 12);
   const real = fv / Math.pow(1 + infl, years);
   const ym = n >= 12 ? `${Math.floor(n / 12)}년${n % 12 ? " " + (n % 12) + "개월" : ""}` : `${n}개월`;
+  if ([fv, gain, real, principal].every(Number.isFinite)) {
+    currentB = {init, pay, rate:r, infl, principal, gain, fv, real, duration:ym,
+      basis:mode === 1 ? "기간 지정" : "목표 " + exactWon(num("goal", 0))};
+    renderComparison();
+  }
   const head = mode === 1
     ? `<div class="big">${won(fv)} <small>(${ym} 뒤)</small></div>`
     : `<div class="big">${ym} <small>(목표 ${won(num("goal", 0))} 도달)</small></div>`;
@@ -198,7 +238,7 @@ function calc() {
       <div class="kpi"><div class="t">복리가 단리보다</div><div class="v">${won(fv - simpleFv)} 더</div></div>
       <div class="kpi"><div class="t">지금 돈 가치로(물가 ${pct(infl)})</div><div class="v">${won(real)}</div></div>
     </div>
-    <div style="margin-top:14px"><div class="note">최종 금액 중 원금 비중 ${pct(principal / fv, 0)}</div><div class="bar"><span style="width:${Math.min(principal / fv * 100, 100)}%"></span></div></div>`;
+    <div style="margin-top:14px"><div class="note">최종 금액 중 원금 비중 ${fv > 0 ? pct(principal / fv, 0) : "—"}</div><div class="bar"><span style="width:${fv > 0 ? Math.min(principal / fv * 100, 100) : 0}%"></span></div></div>`;
   const maxY = Math.ceil(n / 12);
   let h = "<tr><th>연차</th><th>낸 원금</th><th>평가금액</th><th>수익</th></tr>";
   for (let y = 1; y <= maxY; y++) {

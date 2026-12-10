@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="ko" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>해외 투자 원화 수익 계산기 - 읽고 검증하는 도구</title>
+<meta name="description" content="달러 매수가·매도가와 두 시점의 원/달러 환율을 입력해 달러 수익률, 원화 수익률, 환율 효과를 비교합니다.">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="calculator.css?v=input3">
+<link rel="icon" href="/favicon.ico?v=seojin-a" type="image/x-icon">
+<link rel="canonical" href="https://readntest.github.io/fx-return.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="읽고 검증하는 도구">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="해외 투자 원화 수익 계산기 - 읽고 검증하는 도구">
+<meta property="og:description" content="달러 매수가·매도가와 두 시점의 원/달러 환율을 입력해 달러 수익률, 원화 수익률, 환율 효과를 비교합니다.">
+<meta property="og:url" content="https://readntest.github.io/fx-return.html">
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "해외 투자 원화 수익 계산기",
+  "url": "https://readntest.github.io/fx-return.html",
+  "description": "달러 매수가·매도가와 두 시점의 원/달러 환율을 입력해 달러 수익률, 원화 수익률, 환율 효과를 비교합니다.",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "JavaScript",
+  "inLanguage": "ko",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "KRW"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "읽고 검증하는 노트",
+    "url": "https://readtest.tistory.com/",
+    "sameAs": [
+      "https://readtest.tistory.com/",
+      "https://www.youtube.com/channel/UC1m0swHVsdjxOiPDqIk4QBw"
+    ]
+  }
+}</script>
+
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-NTQGBKSG');</script>
+<!-- End Google Tag Manager -->
+<!-- Microsoft Clarity -->
+<script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "ze0av5d5z8");
+</script>
+<!-- End Microsoft Clarity -->
+<link rel="stylesheet" href="/desktop-layout.css">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-NTQGBKSG" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="wrap" data-clarity-mask="True">
+  <header class="site"><a class="brand" href="./"><img src="./seojin-calculator.png" width="24" height="24" alt="">읽고 검증하는 도구</a><a href="./#calc">계산기 목록 ↗</a></header>
+  <div class="hero" style="--wash:#eaf3ee;--arch:#bcdad5">
+    <div><small>서진의 환율 노트</small><h1>해외 투자 원화 수익 계산기</h1><p>달러로 번 만큼 원화로도 벌었을까?</p></div>
+    <div class="portrait"><img src="assets/characters/seojin.webp" alt=""></div>
+  </div>
+
+  <div class="work">
+  <div class="card inputs"><div class="work-heading"><h2 id="conditions" tabindex="-1">내 조건 입력</h2><a href="#result">결과 보기 ↓</a></div>
+    <div class="grid">
+      <div><label for="buy">매수 주가</label><input id="buy" type="number" inputmode="decimal" step="any" min="0" value="100" aria-describedby="buy-hint"><div class="unit" id="buy-hint">달러 / 주</div></div>
+      <div><label for="sell">매도 주가</label><input id="sell" type="number" inputmode="decimal" step="any" min="0" value="110" aria-describedby="sell-hint"><div class="unit" id="sell-hint">달러 / 주</div></div>
+      <div><label for="entryFx">매수 시 환율</label><input id="entryFx" type="number" inputmode="decimal" step="any" min="0" value="1400" aria-describedby="entryFx-hint"><div class="unit" id="entryFx-hint">원 / 1달러</div></div>
+      <div><label for="exitFx">매도 시 환율</label><input id="exitFx" type="number" inputmode="decimal" step="any" min="0" value="1260" aria-describedby="exitFx-hint"><div class="unit" id="exitFx-hint">원 / 1달러</div></div>
+      <div><label for="shares">매매 수량</label><input id="shares" type="number" inputmode="decimal" step="any" min="0" value="10" aria-describedby="shares-hint"><div class="unit" id="shares-hint">주 · 소수점 가능</div></div>
+    </div>
+  </div>
+  <div class="card summary"><div class="work-heading"><h2 id="result" tabindex="-1">계산 결과</h2><a href="#conditions">조건 수정 ↑</a></div><div id="out"></div></div>
+  </div>
+
+  <h2>환율 효과는 어떻게 계산하나요?</h2>
+  <div class="card note">한 번 매수한 수량을 전부 매도한다고 가정합니다. 원화 수익률은 (매도 주가 × 매도 환율) ÷ (매수 주가 × 매수 환율) − 1입니다. 환율 효과는 원화 수익률에서 달러 수익률을 뺀 차이(%p)입니다. 금액으로는 매도 대금을 매수 당시 환율로 바꿨을 때와 실제 매도 환율로 바꿨을 때의 차이입니다. 배당·세금·거래 수수료·환전 비용은 제외합니다. 기본값은 계산 예시입니다.</div>
+  <!-- AddToAny BEGIN -->
+  <style>.a2a_kit{display:flex;justify-content:center;flex-wrap:wrap;gap:6px}.a2a_default_style a{float:none}</style>
+  <div class="a2a_kit a2a_kit_size_32 a2a_default_style" style="margin-top:18px">
+    <a class="a2a_dd" href="https://www.addtoany.com/share"></a>
+    <a class="a2a_button_kakao"></a>
+    <a class="a2a_button_x"></a>
+    <a class="a2a_button_telegram"></a>
+    <a class="a2a_button_copy_link"></a>
+  </div>
+  <script defer src="https://static.addtoany.com/menu/page.js"></script>
+  <!-- AddToAny END -->
+  <footer>투자 권유가 아닌 교육용 계산 도구입니다. 계산 결과의 정확성을 보장하지 않으며, 투자 판단과 책임은 본인에게 있습니다. 세금과 수수료는 반영하지 않았습니다.</footer>
+</div>
+<script src="common.js"></script>
+<script>
+const fields = ["buy", "sell", "entryFx", "exitFx", "shares"];
+const krw = value => Math.round(value).toLocaleString("ko-KR") + "원";
+function calc() {
+  const [buy, sell, entryFx, exitFx, shares] = fields.map(id => $(id).valueAsNumber);
+  if (![buy, entryFx, exitFx, shares].every(n => Number.isFinite(n) && n > 0) || !Number.isFinite(sell) || sell < 0) {
+    $("out").textContent = "주가·환율·수량을 확인해 주세요. 매도 주가는 0달러도 입력할 수 있습니다.";
+    return;
+  }
+  const cost = buy * shares * entryFx;
+  const proceeds = sell * shares * exitFx;
+  const usdReturn = sell / buy - 1;
+  const wonReturn = proceeds / cost - 1;
+  const fxEffect = sell * shares * (exitFx - entryFx);
+  if (![cost, proceeds, usdReturn, wonReturn, fxEffect].every(Number.isFinite)) {
+    $("out").textContent = "계산 가능한 범위를 넘었습니다. 입력값을 확인해 주세요.";
+    return;
+  }
+  const rows = [["달러 수익률", pct(usdReturn, 2)], ["환율 효과", ((wonReturn-usdReturn)*100).toFixed(2)+"%p"],
+    ["매수 원금",krw(cost)],["매도 대금",krw(proceeds)],["환율로 달라진 금액",krw(fxEffect)]];
+  $("out").innerHTML = `<div class="big">${pct(wonReturn,2)}<small>원화 수익률 · 손익 ${krw(proceeds-cost)}</small></div>
+    <div class="kpis">${rows.map(([key,val])=>`<div class="kpi"><div class="t">${key}</div><div class="v">${val}</div></div>`).join("")}</div>`;
+}
+bind(fields, calc);
+</script>
+<script data-goatcounter="https://readntest.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

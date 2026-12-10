@@ -5,6 +5,7 @@
 운영: 읽고 검증하는 노트 (블로그 https://readtest.tistory.com/ , 유튜브 https://www.youtube.com/channel/UC1m0swHVsdjxOiPDqIk4QBw )
 
 ## 계산기
+- [해외 투자 원화 수익 계산기](https://readntest.github.io/fx-return.html): 매수·매도 주가와 환율로 달러와 원화 손익 비교
 - [복리 계산기](https://readntest.github.io/compound.html): 일시금과 월 적립을 함께 넣어 복리 최종 금액과 목표 도달 기간을 계산
 - [월 적립 금액 계산기](https://readntest.github.io/dca.html): 목표 금액을 위해 매달 얼마를 적립해야 하는지 계산
 - [N년 전 1억 오늘 평가액 계산기](https://readntest.github.io/nyears.html): 과거 시점에 투자했다면 오늘 평가액이 얼마인지 계산
