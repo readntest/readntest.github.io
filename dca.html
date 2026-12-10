@@ -164,7 +164,7 @@ $("m2").onclick = () => setMode(2);
 }));
 
 // 세후 금액: 이익(최종 - 원금)에만 세율 적용
-function afterTax(fv, principal, t) { return fv - Math.max(fv - principal, 0) * t; }
+function afterTax(fv, principal, t) { return Math.min(fv, principal) + Math.max(fv - principal, 0) * (1 - t); }
 
 function calc() {
   const years = Math.max(Math.round(num("years", 10)), 1), n = years * 12;
@@ -172,17 +172,22 @@ function calc() {
   let pay;
   if (mode === 1) pay = num("pay", 0);
   else {
-    // 세후 목표를 맞추려면 세전 FV를 역산: 세후 = fv - t*(fv - 원금) = fv(1-t) + t*pay*n  → fv = (goal - t*pay*n)/(1-t), pay는 fv(pay)에 비례
-    const goal = num("goal", 0), unit = fvMonthly(1, r, n);
-    // 세후(pay) = pay*(unit*(1-t) + t*n) 이므로
-    pay = goal / (unit * (1 - t) + t * n);
+    // 매월 1원을 납입한 세후 결과를 기준으로 필요한 월 납입액을 구한다.
+    const goal = num("goal", 0);
+    const netPerWon = afterTax(fvMonthly(1, r, n), n, t);
+    if (r <= -1 || !(netPerWon > 0) || !Number.isFinite(netPerWon) || goal <= 0) {
+      $("out").textContent = "목표 금액은 0원보다 크고, 연 수익률은 −100%보다 커야 합니다.";
+      $("tbl").textContent = "";
+      return;
+    }
+    pay = Math.ceil(goal / netPerWon);
   }
   const principal = pay * n, fv = fvMonthly(pay, r, n), net = afterTax(fv, principal, t);
   const real = net / Math.pow(1 + infl, years);
   const gain = net - principal;
   const head = mode === 1
     ? `<div class="big">${won(net)} <small>(${years}년 뒤${t ? ", 세후" : ""})</small></div>`
-    : `<div class="big">월 ${won(pay)} <small>(${years}년 동안, 목표 ${won(num("goal", 0))})</small></div>`;
+    : `<div class="big">월 ${pay.toLocaleString("ko-KR")}원 <small>(${years}년 동안, 목표 ${won(num("goal", 0))})</small></div>`;
   $("out").innerHTML = head + `
     <div class="kpis" style="margin-top:12px">
       <div class="kpi"><div class="t">낸 원금</div><div class="v">${won(principal)}</div></div>
